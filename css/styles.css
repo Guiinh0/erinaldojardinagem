@@ -707,41 +707,51 @@ header .btn {
 
 .rolagem {
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 217, 181, .45) transparent;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 520px;
+  min-width: 0;
   table-layout: fixed;
 }
 
 th, td {
   border: 1px solid rgba(255, 255, 255, .18);
   text-align: center;
-  padding: 6px;
+  padding: 5px 4px;
   font-weight: 500;
-  font-size: .9rem;
+  font-size: .86rem;
 }
 
 th:first-child {
-  width: 92px;
+  width: 74px;
 }
 
 th small {
   display: block;
   opacity: .7;
   font-weight: 400;
+  font-size: .78rem;
 }
 
 td button {
   width: 100%;
-  height: 54px;
+  height: 52px;
   border: 0;
   border-radius: 6px;
   background: rgba(255, 255, 255, .07);
   cursor: pointer;
-  font-size: .85rem;
+  font-size: .8rem;
+  padding: 0 2px;
+}
+
+@media (max-width: 520px) {
+  table {
+    min-width: 430px;
+  }
 }
 
 td button:hover:not(:disabled) {
@@ -795,6 +805,13 @@ td button:disabled {
   padding: 11px 13px;
   background: #fff;
   font-weight: 400;
+}
+
+.ficha textarea {
+  min-width: 100%;
+  max-width: 100%;
+  min-height: 78px;
+  resize: vertical;
 }
 
 .campo-bairro {
