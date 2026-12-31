@@ -1,11 +1,11 @@
 :root {
-  --nevoa: #eef2ec;
-  --branco: #fbfcfa;
-  --mata: #143528;
-  --folha: #3f7d4a;
-  --areia: #d9c7a0;
+  --nevoa: #f2f4f8;
+  --branco: #fcfdfe;
+  --mata: #0a134f;
+  --folha: #1c2f7a;
+  --areia: #e8d9b5;
   --hibisco: #c93a5e;
-  --linha: rgba(20, 53, 40, .15);
+  --linha: rgba(10, 19, 79, .14);
   --titulo: "Bricolage Grotesque", system-ui, sans-serif;
 }
 
@@ -52,6 +52,14 @@ button, input { font: inherit; color: inherit; }
   align-items: center;
   gap: 10px;
   font: 700 1.1rem var(--titulo);
+}
+
+.marca-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--areia);
 }
 
 .topo-acoes {
