@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da Agenda — Erinaldo Jardinagem</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23143528'/%3E%3Cpath d='M20 28C9 25 9 13 10 9c9 1 13 8 10 19z' fill='%238fc47a'/%3E%3Cpath d='M20 28c-1-9 4-15 11-15 0 9-3 14-11 15z' fill='%23d9c7a0'/%3E%3Cpath d='M8 30q6-4 12 0t12 0' fill='none' stroke='%235cc6d8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="wrap">
+      <div class="marca">
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#143528"/>
+          <path d="M20 28C9 25 9 13 10 9c9 1 13 8 10 19z" fill="#8fc47a"/>
+          <path d="M20 28c-1-9 4-15 11-15 0 9-3 14-11 15z" fill="#d9c7a0"/>
+          <path d="M8 30q6-4 12 0t12 0" fill="none" stroke="#5cc6d8" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Painel da Agenda</span>
+      </div>
+      <div class="topo-acoes">
+        <a href="index.html" class="link-site">Ver site</a>
+        <button type="button" id="btn-sair" class="btn-sec" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Tela de login -->
+    <section class="login-box" id="tela-login">
+      <h1>Acesso do Erinaldo</h1>
+      <p>Digite a senha para liberar ou bloquear horários e gerenciar pedidos.</p>
+      <form id="form-login">
+        <label>Senha do painel
+          <input type="password" id="pin" autocomplete="current-password" placeholder="Digite a senha" required>
+        </label>
+        <button type="submit" class="btn">Entrar</button>
+        <p class="erro" id="login-erro" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Painel principal -->
+    <section id="tela-painel" hidden>
+      <div class="resumo" id="resumo"></div>
+
+      <div class="abas" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-aba="calendario">Calendário da semana</button>
+        <button type="button" role="tab" aria-selected="false" data-aba="pedidos">Pedidos recebidos <span class="badge" id="badge-pendentes">0</span></button>
+        <button type="button" id="btn-atualizar" class="btn-sec">↻ Atualizar</button>
+      </div>
+
+      <div id="aba-calendario" class="card">
+        <div class="card-topo">
+          <div>
+            <h2>Horários disponíveis e ocupados</h2>
+            <p>Toque em qualquer horário para alternar entre <strong>Livre</strong> e <strong>Ocupado</strong>. O site atualiza na hora.</p>
+          </div>
+          <div class="semana">
+            <button type="button" id="ant">Anterior</button>
+            <strong id="intervalo"></strong>
+            <button type="button" id="prox">Próxima</button>
+          </div>
+        </div>
+        <div class="rolagem">
+          <table>
+            <thead id="cab"></thead>
+            <tbody id="corpo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="aba-pedidos" class="card" hidden>
+        <div class="card-topo">
+          <div>
+            <h2>Pedidos enviados pelo site</h2>
+            <p>Ao confirmar um pedido, o horário dele é bloqueado automaticamente no calendário.</p>
+          </div>
+        </div>
+        <div id="lista-pedidos" class="pedidos-lista"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
