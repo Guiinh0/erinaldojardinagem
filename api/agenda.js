@@ -18,13 +18,10 @@ function isAuth(req) {
 async function lerDados() {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
-      const { list } = require('@vercel/blob');
-      const { blobs } = await list({ prefix: BLOB_PATH, limit: 1 });
-      const blob = blobs.find(b => b.pathname === BLOB_PATH) || blobs[0];
-      if (!blob) return structuredClone(DEFAULT_DATA);
-      const res = await fetch(blob.url, { cache: 'no-store' });
-      if (!res.ok) return structuredClone(DEFAULT_DATA);
-      const json = await res.json();
+      const { get } = require('@vercel/blob');
+      const result = await get(BLOB_PATH, { access: 'private' });
+      if (!result || result.statusCode !== 200 || !result.stream) return structuredClone(DEFAULT_DATA);
+      const json = await new Response(result.stream).json();
       return {
         ocupados: json.ocupados && typeof json.ocupados === 'object' ? json.ocupados : {},
         pedidos: Array.isArray(json.pedidos) ? json.pedidos : []
@@ -52,12 +49,16 @@ async function salvarDados(dados) {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { put } = require('@vercel/blob');
     await put(BLOB_PATH, payload, {
-      access: 'public',
+      access: 'private',
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: 'application/json'
     });
     return;
+  }
+
+  if (process.env.VERCEL) {
+    throw new Error('BLOB_READ_WRITE_TOKEN não encontrado nas Environment Variables da Vercel.');
   }
 
   fs.mkdirSync(path.dirname(LOCAL_FILE), { recursive: true });
