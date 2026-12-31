@@ -9,6 +9,12 @@
   let dados = { ocupados: {}, pedidos: [] };
   let sem = 0;
   let toastTimer;
+  let fila = Promise.resolve();
+
+  function enfileirar(fn) {
+    fila = fila.then(fn, fn);
+    return fila;
+  }
 
   function avisar(msg) {
     const t = $('toast');
@@ -81,16 +87,18 @@
           ? `<strong>Ocupado</strong><small title="${info.motivo || ''}">${info.motivo || 'Bloqueado'}</small>`
           : `<strong>Livre</strong><small>Toque p/ travar</small>`;
 
-        btn.onclick = async () => {
+        btn.onclick = () => {
           btn.disabled = true;
-          try {
-            dados = await api('POST', { acao: 'alternar_horario', chave });
-            render();
-            avisar(dados.ocupados[chave] ? 'Horário marcado como ocupado' : 'Horário liberado');
-          } catch (e) {
-            avisar(e.message);
-            btn.disabled = false;
-          }
+          enfileirar(async () => {
+            try {
+              dados = await api('POST', { acao: 'alternar_horario', chave });
+              render();
+              avisar(dados.ocupados[chave] ? 'Horário marcado como ocupado' : 'Horário liberado');
+            } catch (e) {
+              avisar(e.message);
+              btn.disabled = false;
+            }
+          });
         };
 
         td.appendChild(btn);

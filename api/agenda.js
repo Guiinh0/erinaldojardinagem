@@ -19,7 +19,7 @@ async function lerDados() {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
       const { get } = require('@vercel/blob');
-      const result = await get(BLOB_PATH, { access: 'private' });
+      const result = await get(BLOB_PATH, { access: 'private', useCache: false });
       if (!result || result.statusCode !== 200 || !result.stream) return structuredClone(DEFAULT_DATA);
       const json = await new Response(result.stream).json();
       return {
@@ -52,6 +52,7 @@ async function salvarDados(dados) {
       access: 'private',
       addRandomSuffix: false,
       allowOverwrite: true,
+      cacheControlMaxAge: 0,
       contentType: 'application/json'
     });
     return;
