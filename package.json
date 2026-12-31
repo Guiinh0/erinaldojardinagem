@@ -4,7 +4,7 @@
   "private": true,
   "description": "Site e painel de agendamento do Erinaldo Jardinagem em Bertioga",
   "scripts": {
-    "start": "node server.js"
+    "start": "node scripts/dev.js"
   },
   "dependencies": {
     "@vercel/blob": "^0.27.3"
